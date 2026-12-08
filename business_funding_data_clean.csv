@@ -1,0 +1,7 @@
+company,industry,amount_raised,funding_date
+Company A,Fintech,$1.5M,2023-01-15
+Company B,Healthtech,$500K,2023-02-20
+Company B,Healthtech,$500K,2023-02-20
+Company C,fintech,$2B,invalid_date
+Company D,SaaS,nan,2022-12-01
+nan,,nan,
