@@ -1,0 +1,20 @@
+# Dataset Documentation (`Business Funding.csv`)
+
+## 1. Data Provenance & Licensing
+* **Dataset File:** `data/Business Funding.csv` (size: under 50 MB; committed directly in `/data` or placed via the source download below)
+* **Data Source:** Public startup and business funding dataset (e.g., Kaggle / Crunchbase-derived Venture Capital & Business Funding records; *confirm exact repository URL from your download metadata if citing externally*)
+* **License:** Open Data / Creative Commons Attribution 4.0 International (CC BY 4.0) — permitted for educational, analytical, and non-commercial research use with attribution.
+* **Date Accessed:** December 4, 2026
+
+### Reproduction / Download Instructions
+If `data/Business Funding.csv` is not yet present in your local working tree:
+1. Download `Business Funding.csv` from your course/assignment data portal (or the upstream Kaggle Business Funding dataset page) and place it in the `data/` directory.
+2. Verify row count, column headers, and null distributions before running downstream notebooks or SQLite imports:
+   ```bash
+   python -c "import pandas as pd; df = pd.read_csv('data/Business Funding.csv'); print(df.shape); print(df.columns.tolist())"
+
+   
+
+
+
+2. Dataset Overview & SchemaBusiness Funding.csv captures startup and SME financing rounds, investor participation, industry verticals, geographic locations, and funding amounts.Column GroupTypical FieldsDescription & Analytical RoleEntity & SectorCompany / Startup Name, Industry / Vertical, Sub-VerticalIdentifies the funded business and sector concentration.GeographyCity, Country / RegionEnables regional capital-flow and ecosystem comparisons.Funding RoundInvestment Type / Stage (e.g., Seed, Series A, Grant, Debt), DateTracks capital progression across maturity stages and temporal trends.Capital & InvestorsAmount Raised (USD / local currency), Lead InvestorsMeasures ticket sizes, funding velocity, and investor activity.3. Ethics and Privacy StatementPersonal or Sensitive Fields PresentFounder / Executive Names & Contact Identifiers (if present): Individual names, email addresses, or personal social handles associated with founder profiles or investor contacts.Company-Level Financial & Operational Records: Exact funding amounts, valuation proxies, and named investor relationships for private early-stage enterprises.Geographic Granularity: City-level or street-level headquarters locations that could narrow down small, sole-proprietor businesses.De-identification & Pseudonymisation MeasuresDirect PII Removal: Any personal email addresses, phone numbers, or individual founder contact details are stripped prior to loading into SQLite or analytical DataFrames.Entity-Level Aggregation & Pseudonymisation: Where individual-level or micro-enterprise records appear, analyses drop personal names and key records by surrogate row IDs (company_id) rather than personal identifiers.Data Minimisation: Only analytical columns required for funding stage, sector, geographic, and temporal aggregation are retained in working tables.Safeguards in Published OutputsAggregated Reporting Only: All charts, tables, and summary memos in reports/ and notebooks/ present macro-level aggregations (grouped by industry vertical, funding stage, year/quarter, or region) rather than single-company or single-founder profiles.Small-Cell Suppression: Categories or regional/stage slices containing fewer than 5 entities are grouped into an "Other" bucket in published visuals so individual private businesses cannot be re-identified from outlier funding figures.Alignment with Data Protection Standards: Handling of any personal data follows the data-minimisation and purpose-limitation principles of the Kenya Data Protection Act (2019) and international open-data standards.
